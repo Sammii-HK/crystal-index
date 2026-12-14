@@ -14,7 +14,7 @@ export default async function main(
   req: NextApiRequest,
   res: NextApiResponse<CrystalProps>
 ) {
-  const user = await getUserFromAPISession(req);
+  const user = await getUserFromAPISession(req, res);
 
   if (user && checkSub1(user)) {
     const { crystal, imageIds }: { crystal: Crystal, imageIds: number[] } = req.body;

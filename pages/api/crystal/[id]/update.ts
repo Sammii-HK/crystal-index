@@ -1,6 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { Crystal } from '@prisma/client'
 import prisma from '../../../../lib/prisma';
+import { getUserFromAPISession } from '../../../../lib/session';
+import { checkSuperUser } from '../../../../lib/helpers/checkUser';
 
 
 type CrystalProps = {
@@ -12,6 +14,10 @@ export default async function main(
   req: NextApiRequest,
   res: NextApiResponse<CrystalProps>
 ) {
+  const user = await getUserFromAPISession(req, res);
+  if (!user) return res.status(401).json({ crystal: undefined, error: "You need to sign in." });
+  if (!checkSuperUser(user)) return res.status(403).json({ crystal: undefined, error: "You do not have access to update a crystal." });
+
   const { crystal, imageIds }: { 
     crystal: Crystal, 
     imageIds: number[],

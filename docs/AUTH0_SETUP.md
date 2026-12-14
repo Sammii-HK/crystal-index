@@ -68,8 +68,8 @@ AUTH0_ISSUER="https://your-tenant.auth0.com"  # e.g., https://dev-lji2ti0xxkebsh
 
 # NextAuth (still required)
 NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="generate-with-openssl-rand-base64-32"
-COOKIE_SECRET="generate-with-openssl-rand-base64-32"
+NEXTAUTH_SECRET=<generate-with-openssl-rand-base64-32>
+COOKIE_SECRET=<generate-with-openssl-rand-base64-32>
 ```
 
 ## 🎯 Step 4: Update NextAuth Config

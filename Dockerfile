@@ -21,12 +21,12 @@ RUN --mount=type=secret,id=NEXT_PUBLIC_OPENCAGE_API_KEY \
 
 
   # fly deploy \                                                                                   
-  #   --build-secret NEXT_PUBLIC_OPENCAGE_API_KEY=116d85870b9e49a187bf65380825f926 
+  #   --build-secret NEXT_PUBLIC_OPENCAGE_API_KEY=<your-opencage-key> 
   #   --build-secret DATABASE_URL=postgresql://postgres:postgres@localhost:5432/crystal_index_dev?schema=public --remote-only
 
 
   # fly deploy \                                                                                   
-  #   --build-secret NEXT_PUBLIC_OPENCAGE_API_KEY=116d85870b9e49a187bf65380825f926 --remote-only
+  #   --build-secret NEXT_PUBLIC_OPENCAGE_API_KEY=<your-opencage-key> --remote-only
 
 
 

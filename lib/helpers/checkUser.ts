@@ -1,7 +1,9 @@
 import { UserSession } from "../types/user";
 
 export const checkSuperUser = (user: UserSession): boolean => {
-  return user.role === "unicorn" || user.email === process.env.NEXT_PUBLIC_UNICORN_USER
+  const owner = process.env.NEXT_PUBLIC_UNICORN_USER
+  // Both sides can be undefined; that must not count as a match.
+  return user.role === "unicorn" || (!!owner && user.email === owner)
 };
 
 export const getUserSubscription = (user: UserSession): string => {
@@ -9,5 +11,5 @@ export const getUserSubscription = (user: UserSession): string => {
 };
 
 export const checkSub1 = (user: UserSession): boolean => {
-  return !!(user.role === 'sub1' || 'unicorn')
+  return user.role === 'sub1' || user.role === 'unicorn'
 };

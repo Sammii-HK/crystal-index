@@ -19,7 +19,7 @@ export default async function createCrystalInfo(
   req: NextApiRequest,
   res: NextApiResponse<CrystalInfoResponse>
 ) {
-  const user = await getUserFromAPISession(req);
+  const user = await getUserFromAPISession(req, res);
 
   if (user && checkSuperUser(user)) {
     const { name }: { name: string } = req.body;

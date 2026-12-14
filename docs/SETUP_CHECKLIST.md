@@ -39,8 +39,8 @@ DATABASE_URL="postgresql://user:password@host:5432/database?schema=public"
 ```bash
 # NextAuth Configuration
 NEXTAUTH_URL="http://localhost:3000"
-NEXTAUTH_SECRET="generate-with-openssl-rand-base64-32"
-COOKIE_SECRET="generate-with-openssl-rand-base64-32"
+NEXTAUTH_SECRET=<generate-with-openssl-rand-base64-32>
+COOKIE_SECRET=<generate-with-openssl-rand-base64-32>
 
 # OAuth Providers (at least one required)
 GITHUB_ID="your-github-client-id"

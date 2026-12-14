@@ -13,7 +13,7 @@ export default async function main(
   req: NextApiRequest,
   res: NextApiResponse<LocationProps>
 ) {
-  const user = await getUserFromAPISession(req)
+  const user = await getUserFromAPISession(req, res)
   const data = req.body;
 
   if (user && checkSuperUser(user)) {

@@ -13,7 +13,7 @@ export default async function main(
   req: NextApiRequest,
   res: NextApiResponse<UserProps>
 ) {
-  const user = await getUserFromAPISession(req);  
+  const user = await getUserFromAPISession(req, res);  
 
   if (user && checkSuperUser(user)) {
     const { role } = req.body

@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { Crystal } from '@prisma/client'
 import prisma from '../../../../lib/prisma';
+import { getUserFromAPISession } from '../../../../lib/session';
 
 
 type CrystalProps = {
@@ -12,10 +13,12 @@ export default async function main(
   req: NextApiRequest,
   res: NextApiResponse<CrystalProps>
 ) {
-  const { userId, setFavourite }: { 
-    userId: string,
-    setFavourite: boolean,
-  } = req.body;
+  const user = await getUserFromAPISession(req, res);
+  if (!user) return res.status(401).json({ crystal: undefined, error: "You need to sign in." });
+
+  // Favourites always belong to the signed-in user, never to an id from the body.
+  const { userId } = user;
+  const { setFavourite }: { setFavourite: boolean } = req.body;
   const { id } = req.query
 
   try {
