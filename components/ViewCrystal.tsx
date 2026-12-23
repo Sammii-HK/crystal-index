@@ -3,9 +3,8 @@
 import { CRYSTAL_INDEX_APP_STORE_URL } from '../lib/app-links'
 
 import BCarousel from './Molecules/BCarousel';
-import Link from 'next/link'
-import { catalogueBackHref } from '../lib/catalogue-filters'
-import { ArrowLeft as FaArrowLeft, Flame, Droplet, Globe2, Wind, Sparkles, Zap, Leaf, Heart, Gem, type LucideIcon } from "lucide-react";
+import BackToCrystals from './BackToCrystals'
+import { Flame, Droplet, Globe2, Wind, Sparkles, Zap, Leaf, Heart, Gem, type LucideIcon } from "lucide-react";
 import type { SerialisableCrystalWithUser } from '../lib/types/crystal';
 import {
   EnrichedCrystalData,
@@ -17,14 +16,13 @@ export interface ViewCrystalProps {
   crystal: SerialisableCrystalWithUser | null
   enrichedData?: EnrichedCrystalData | null
   allCrystalNames?: string[]
-  directoryQuery?: string
 }
 
 const workingWithIcons: Record<string, LucideIcon> = {meditation: Leaf, spellwork: Flame, healing: Heart, manifestation: Sparkles}
 const elementIcons: Record<string, LucideIcon> = {fire: Flame, water: Droplet, earth: Globe2, air: Wind, spirit: Sparkles, storm: Zap}
 function NamedIcon({icon: Icon = Gem}: {icon?: LucideIcon}) { return <Icon size={18} aria-hidden /> }
 
-export default function ViewCrystal({ crystal, enrichedData, allCrystalNames = [], directoryQuery = "" }: ViewCrystalProps) {
+export default function ViewCrystal({ crystal, enrichedData, allCrystalNames = [] }: ViewCrystalProps) {
 
   if (!crystal) return <p>Crystal not found</p>
 
@@ -85,9 +83,7 @@ export default function ViewCrystal({ crystal, enrichedData, allCrystalNames = [
       <div className="container">
         {/* Back link */}
         <div className="px-4 pt-4">
-          <Link className="crystal-detail__back-link" href={catalogueBackHref(directoryQuery)}>
-            <FaArrowLeft size={16} aria-hidden /> Back to crystals
-          </Link>
+          <BackToCrystals />
         </div>
 
         {/* Hero */}

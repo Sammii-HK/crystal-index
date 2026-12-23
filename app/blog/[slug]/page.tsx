@@ -33,7 +33,12 @@ export async function generateMetadata({
   }
 }
 
-export const revalidate = 3600 // Revalidate every hour
+export const revalidate = 86400 // A day; saving a post in admin drops it at once
+
+// Without this the page is rendered, and the database read, on every visit.
+export function generateStaticParams() {
+  return []
+}
 
 export default async function BlogPostPage({
   params,

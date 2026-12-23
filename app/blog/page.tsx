@@ -1,4 +1,3 @@
-export const dynamic = 'force-dynamic'
 import { Metadata } from 'next'
 import { prisma } from '../../lib/prisma'
 import Link from 'next/link'
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   },
 }
 
-export const revalidate = 3600 // Revalidate every hour
+export const revalidate = 86400 // A day; saving a post in admin drops it at once
 
 export default async function BlogPage() {
   const blogPosts = await prisma().blogPost.findMany({

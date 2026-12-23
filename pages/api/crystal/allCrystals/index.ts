@@ -34,7 +34,8 @@ export default async function crystalsHandler(
 
   const serialisedCrystals = results.map(crystal => crystal && serializeCrystal(crystal))
   
-  // return results.map(crystal => crystal && serializeCrystal(crystal))
+  // The same public list for everyone, so the CDN answers repeat calls without waking the database.
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400')
   return res.status(200).json({ crystals: serialisedCrystals })
   // return results.map(crystal => crystal && serializeCrystal(crystal))
 

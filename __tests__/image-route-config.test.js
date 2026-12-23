@@ -28,8 +28,8 @@ describe('image route configuration', () => {
     expect(route).not.toMatch(/status:\s*500[^}]*immutable/s)
   })
 
-  test('middleware does not blanket-cache /api/image (it would pin failures for a year)', () => {
-    const middleware = read('middleware.ts')
-    expect(middleware).not.toMatch(/startsWith\(['"]\/api\/image['"]\)/)
+  test('nothing blanket-caches /api/image (it would pin failures for a year)', async () => {
+    expect(fs.existsSync(path.join(__dirname, '..', 'middleware.ts'))).toBe(false)
+    expect(read('next.config.js')).toMatch(/source: '\/:path\(\(\?!api\/\)/)
   })
 })

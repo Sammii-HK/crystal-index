@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { NextRequest, NextResponse } from 'next/server'
 import { getSessionApp } from '../../../../lib/session-app'
 import { prisma } from '../../../../lib/prisma'
@@ -70,6 +71,7 @@ export async function PATCH(
         ...(tags && { tags }),
       },
     })
+    revalidatePath('/blog', 'layout')
 
     return NextResponse.json({ blogPost })
   } catch (error) {
@@ -110,6 +112,7 @@ export async function DELETE(
     await prisma().blogPost.delete({
       where: { id: params.id },
     })
+    revalidatePath('/blog', 'layout')
 
     return NextResponse.json({ success: true })
   } catch (error) {

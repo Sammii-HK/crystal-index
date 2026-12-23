@@ -10,6 +10,13 @@ import { slugify } from '../../../lib/helpers/slugify';
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://crystalindex.co.uk'
 
+// Built on the first visit, then kept for a day or until an admin saves a crystal (/api/crystal-cache).
+export const revalidate = 86400
+
+export function generateStaticParams() {
+  return []
+}
+
 async function resolveCrystal(param: string) {
   const numericId = parseInt(param, 10)
   if (!isNaN(numericId) && String(numericId) === param) {
@@ -176,7 +183,7 @@ function buildFaqItems(name: string, e: ReturnType<typeof enrichCrystalData>, cr
   return items
 }
 
-export default async function Page({ params, searchParams }: { params: { id: string }, searchParams?: { directory?: string } }) {
+export default async function Page({ params }: { params: { id: string } }) {
   const crystal = await resolveCrystal(params.id)
   if (!crystal) notFound()
 
@@ -254,7 +261,6 @@ export default async function Page({ params, searchParams }: { params: { id: str
       <StructuredData data={mineralSchema} />
       {faqSchema && <StructuredData data={faqSchema} />}
       <ViewCrystal
-        directoryQuery={typeof searchParams?.directory === "string" ? searchParams.directory : ""}
         crystal={crystal}
         enrichedData={enrichedData}
         allCrystalNames={allCrystalNames}

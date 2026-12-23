@@ -22,6 +22,9 @@ const UpdateCrystal: RestrictedReactFC<CrystalProps> = (props) => {
       { headers: { 'Content-Type': 'application/json' } }
     );
     
+    // Public crystal pages are cached: drop them so this change shows. The save itself has already worked.
+    if (res.status === 200) await axios.post('/api/crystal-cache').catch(console.error);
+
     const result = await res.data;
     console.log("Crystal create API result", result);
     

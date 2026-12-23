@@ -1,5 +1,5 @@
 import FilterableCrystalGallery from "../../components/Organisms/FilterableCrystalGallery";
-import { parseCatalogueResponse } from "../../lib/catalogue-response";
+import { getCatalogue } from "../../lib/catalogue-cache";
 import type { CatalogueCrystal } from "../../lib/catalogue-filters";
 import { Metadata } from "next";
 import { enrichCrystalData } from "../../lib/crystal-data-enrichment";
@@ -8,6 +8,10 @@ import {
   type DetailIndex,
 } from "../../lib/catalogue-filters";
 import { RefreshCw } from "lucide-react";
+
+// The filters in the address are applied here. Without this, Next 13 builds one page with no filters and
+// serves it for ever. The database is still left alone: the catalogue itself is cached.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title:
@@ -27,25 +31,8 @@ export const metadata: Metadata = {
 };
 
 async function getCrystals(): Promise<{ crystals: CatalogueCrystal[] } | null> {
-  const basePath =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
-  const allCrystalsPath = `${basePath}/api/crystal/allCrystals`;
-
   try {
-    const res = await fetch(allCrystalsPath, {
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(10000),
-    });
-
-    if (!res.ok) {
-      console.error("Failed to fetch crystals:", res.status);
-      return null;
-    }
-
-    return parseCatalogueResponse(await res.json());
+    return await getCatalogue();
   } catch (error) {
     console.error("Crystal directory request failed");
     return null;
@@ -124,5 +111,3 @@ export default async function Page({
     </div>
   );
 }
-
-export const dynamic = "force-dynamic";
